@@ -1547,10 +1547,16 @@
             "menu": "Students",
             "blocks": [
               {
-                "p": "The student record gathers their identity, class, guardians and full school career. For a transfer, enter the school they left: it appears in their career."
+                "p": "The student file gathers personal info, class, guardians, and academic history. For transfers, enter the previous school to record it in their background."
               },
               {
-                "p": "To open the portal to a family, generate an access code from the record and give it to the parents (or the student). With this code, they create their own access on the Activate page, with no email or SMS."
+                "p": "To grant portal access to a family, generate an access code from the student profile and hand it to parents or students to activate their account directly without SMS or email."
+              },
+              {
+                "callout": {
+                  "l": "Deletion rights for local administrator",
+                  "x": "To correct data entry mistakes, the local administrator can permanently delete a student who has no pedagogical records (grades, attendances, report cards) and no financial history (tuition installments, payments)."
+                }
               }
             ]
           },
@@ -1563,15 +1569,19 @@
                 "ul": [
                   {
                     "t": "Classes:",
-                    "x": "create the year's classes, assign students and the teaching team; the class size is shown directly."
+                    "x": "create the academic classes, assign students and teachers; headcount updates automatically."
                   },
                   {
                     "t": "Teachers:",
-                    "x": "a teacher can teach several subjects in several classes."
+                    "x": "a teacher can handle multiple subjects across multiple classes."
                   },
                   {
-                    "t": "Timetables:",
-                    "x": "enter time slots by class or by teacher. Conflicts (same class, same teacher or same room at the same time) are refused when entered."
+                    "t": "Schedules:",
+                    "x": "enter time slots per class or teacher. Scheduling conflicts are automatically prevented."
+                  },
+                  {
+                    "t": "Class deletion:",
+                    "x": "the local administrator can directly delete any class that has zero registered students."
                   }
                 ]
               }

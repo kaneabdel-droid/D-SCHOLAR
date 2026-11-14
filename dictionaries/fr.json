@@ -1671,10 +1671,16 @@
             "menu": "Élèves",
             "blocks": [
               {
-                "p": "La fiche de l'élève réunit son identité, sa classe, ses responsables et tout son cursus. Pour un transfert, indiquez l'établissement quitté : il apparaît dans le cursus."
+                "p": "La fiche de l’élève réunit son identité, sa classe, ses responsables et tout son cursus. Pour un transfert, indiquez l’établissement quitté : il apparaît dans le cursus."
               },
               {
-                "p": "Pour ouvrir le portail à une famille, générez un code d'accès depuis la fiche et remettez-le aux parents (ou à l'élève). Avec ce code, ils créent eux-mêmes leur accès sur la page Activer, sans email ni SMS."
+                "p": "Pour ouvrir le portail à une famille, générez un code d’accès depuis la fiche et remettez-le aux parents (ou à l’élève). Avec ce code, ils créent eux-mêmes leur accès sur la page Activer, sans email ni SMS."
+              },
+              {
+                "callout": {
+                  "l": "Droit de suppression pour l’administrateur local",
+                  "x": "Pour rectifier une erreur de saisie, l’administrateur local peut supprimer définitivement un élève, à condition qu’il ne dispose d’aucun historique pédagogique (notes, absences, bulletins) ni financier (échéanciers, paiements de scolarité)."
+                }
               }
             ]
           },
@@ -1687,7 +1693,7 @@
                 "ul": [
                   {
                     "t": "Classes :",
-                    "x": "créez les classes de l'année, affectez-y les élèves et l'équipe pédagogique ; l'effectif s'affiche directement."
+                    "x": "créez les classes de l’année, affectez-y les élèves et l’équipe pédagogique ; l’effectif s’affiche directement."
                   },
                   {
                     "t": "Enseignants :",
@@ -1696,6 +1702,10 @@
                   {
                     "t": "Emplois du temps :",
                     "x": "saisissez les créneaux par classe ou par enseignant. Les conflits (même classe, même enseignant ou même salle au même moment) sont refusés à la saisie."
+                  },
+                  {
+                    "t": "Suppression d’une classe :",
+                    "x": "l’administrateur local peut supprimer directement une classe qui ne compte plus aucun élève inscrit."
                   }
                 ]
               }
