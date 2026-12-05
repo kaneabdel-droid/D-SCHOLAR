@@ -1,6 +1,7 @@
 import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 import { isAdminEmail } from '@/lib/admin/auth'
+import { ADMIN_SESSION_COOKIE_NAME, verifyAdminSessionToken } from '@/lib/admin/session'
 import { withRetry } from '@/utils/supabase/retry'
 
 // Routes accessibles sans session : connexion / récupération de mot de passe,
@@ -21,27 +22,38 @@ function createAdminIdentityMiddlewareClient(
   request: NextRequest,
   response: NextResponse
 ) {
-  if (!process.env.ADMIN_IDENTITY_SUPABASE_URL || !process.env.ADMIN_IDENTITY_SUPABASE_ANON_KEY) {
-    return { auth: { getUser: async () => ({ data: { user: null }, error: null }) } } as any;
-  }
-  return createServerClient(
-    process.env.ADMIN_IDENTITY_SUPABASE_URL!,
-    process.env.ADMIN_IDENTITY_SUPABASE_ANON_KEY!,
-    {
-      cookieOptions: ADMIN_COOKIE_OPTIONS,
-      cookies: {
-        getAll() {
-          return request.cookies.getAll()
-        },
-        setAll(cookiesToSet) {
-          cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
-          cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options)
-          )
-        },
+  const signedToken = request.cookies.get(ADMIN_SESSION_COOKIE_NAME)?.value
+  return {
+    auth: {
+      async getUser() {
+        const verified = await verifyAdminSessionToken(signedToken)
+        if (verified) {
+          return { data: { user: { id: `superadmin:${verified.email}`, email: verified.email } }, error: null }
+        }
+        if (!process.env.ADMIN_IDENTITY_SUPABASE_URL || !process.env.ADMIN_IDENTITY_SUPABASE_ANON_KEY) {
+          return { data: { user: null }, error: null }
+        }
+        return createServerClient(
+          process.env.ADMIN_IDENTITY_SUPABASE_URL!,
+          process.env.ADMIN_IDENTITY_SUPABASE_ANON_KEY!,
+          {
+            cookieOptions: ADMIN_COOKIE_OPTIONS,
+            cookies: {
+              getAll() {
+                return request.cookies.getAll()
+              },
+              setAll(cookiesToSet) {
+                cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value))
+                cookiesToSet.forEach(({ name, value, options }) =>
+                  response.cookies.set(name, value, options)
+                )
+              },
+            },
+          }
+        ).auth.getUser()
       },
-    }
-  )
+    },
+  } as any
 }
 
 export async function updateSession(request: NextRequest) {
