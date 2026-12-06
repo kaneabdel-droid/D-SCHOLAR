@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { GraduationCap } from 'lucide-react'
+import { GraduationCap, HardDrive, Download, ArrowRight } from 'lucide-react'
 import LanguageSelector from '@/components/LanguageSelector'
 import { PALIER_CODES, PALIERS, type PalierCode } from '@/lib/abonnements/paliers'
 import { montantsTranches, PLAN_CODES } from '@/lib/abonnements/plans'
@@ -53,6 +53,70 @@ export default async function TarifsPage({ searchParams }: { searchParams: Promi
           locale={intlLocale(locale)}
           dict={dict}
         />
+        {/* Option Local — D-SCHOLAR Installable sans Internet */}
+        <section id="dscholar-local" className="mt-10 rounded-2xl border border-surface-border bg-surface p-6 sm:p-8 shadow-sm space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-primary/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-primary">
+                <HardDrive className="h-3.5 w-3.5" /> Option Local — Sans Internet requis · Essai gratuit 7 jours
+              </span>
+              <h2 className="mt-2 font-heading text-2xl font-bold text-foreground">D-SCHOLAR Local (Installable sur tous vos appareils)</h2>
+              <p className="mt-1 text-sm text-foreground-muted">
+                Licence illimitée (payable en 1 ou 2 tranches) ou Abonnement annuel (payable aussi sur 10 mois). Installation 1-clic sans décompression.
+              </p>
+            </div>
+            <div className="flex flex-col items-start md:items-end gap-1.5 shrink-0">
+              <a
+                href="/downloads/D-SCHOLAR-Local-Setup.exe"
+                download="D-SCHOLAR-Local-Setup.exe"
+                className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-sm font-bold text-white shadow-sm hover:bg-primary-hover"
+              >
+                <Download className="h-4 w-4" /> Installer sur Windows (.exe)
+              </a>
+              <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
+                <a href="/downloads/D-SCHOLAR-Local-Installer-Mac.command" download="D-SCHOLAR-Local-Installer-Mac.command" className="text-primary hover:underline">macOS (1-clic)</a>
+                <span className="text-foreground-muted">·</span>
+                <a href="/local-app/index.html" className="text-primary hover:underline">Mobile Android / iOS</a>
+                <span className="text-foreground-muted">·</span>
+                <a href="/downloads/d-scholar-local-v1.0.0.zip" download="d-scholar-local-v1.0.0.zip" className="text-foreground-muted hover:text-primary">Linux (.zip)</a>
+              </div>
+            </div>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { id: 'elementaire', nom: 'Élémentaire', illimite: '320 000', tranche: '160 000', annuel: '80 000', mensuel10: '8 000' },
+              { id: 'secondaire', nom: 'Secondaire', illimite: '500 000', tranche: '250 000', annuel: '125 000', mensuel10: '12 500' },
+              { id: 'complet', nom: 'Complet', illimite: '720 000', tranche: '360 000', annuel: '180 000', mensuel10: '18 000', featured: true },
+              { id: 'superieur', nom: 'Supérieur', illimite: '800 000', tranche: '400 000', annuel: '200 000', mensuel10: '20 000' },
+            ].map((loc) => (
+              <div key={loc.id} className={`rounded-xl border p-5 bg-background flex flex-col justify-between ${loc.featured ? 'border-primary ring-1 ring-primary' : 'border-surface-border'}`}>
+                <div>
+                  <h3 className="font-heading text-lg font-bold text-foreground">{loc.nom}</h3>
+                  <div className="mt-3 space-y-2 text-xs">
+                    <div className="rounded-lg bg-surface p-2.5 border border-surface-border">
+                      <p className="text-foreground-muted font-medium">Licence illimitée</p>
+                      <p className="text-lg font-extrabold text-foreground">{loc.illimite} <span className="text-xs font-semibold">FCFA</span></p>
+                      <p className="text-[11px] text-foreground-muted">ou 2 tranches de {loc.tranche} F</p>
+                    </div>
+                    <div className="rounded-lg bg-surface p-2.5 border border-surface-border">
+                      <p className="text-foreground-muted font-medium">Abonnement annuel</p>
+                      <p className="text-base font-extrabold text-primary">{loc.annuel} <span className="text-xs font-semibold">FCFA / an</span></p>
+                      <p className="text-[11px] text-foreground-muted">ou {loc.mensuel10} F / mois × 10 mois</p>
+                    </div>
+                  </div>
+                </div>
+                <Link
+                  href={`/checkout-local?plan=${loc.id}`}
+                  className="mt-4 w-full inline-flex items-center justify-center gap-1 rounded-lg border border-primary text-primary px-3 py-2 text-xs font-bold hover:bg-primary hover:text-white transition-colors"
+                >
+                  Commander Local <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <p className="mt-6 text-center text-sm text-foreground-muted">
           {t.dejaCompte} <Link href="/login" className="font-semibold text-primary hover:text-primary-hover">{t.connexion}</Link>
         </p>

@@ -8,6 +8,7 @@ const LIENS = [
   { href: '/admin', label: 'Établissements' },
   { href: '/admin/groupes', label: 'Groupes' },
   { href: '/admin/paiements', label: 'Paiements' },
+  { href: '/admin/licences', label: 'Licences Locales' },
   { href: '/admin/config', label: 'Configuration' },
 ]
 

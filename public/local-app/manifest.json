@@ -1,0 +1,18 @@
+{
+  "name": "D-SCHOLAR Local — Gestion Scolaire & Universitaire",
+  "short_name": "D-SCHOLAR Local",
+  "description": "Version installable autonome de D-SCHOLAR — Élèves, Classes, Enseignants, Notes & Bulletins, Assiduité, Scolarité & Paiements.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#090f0c",
+  "theme_color": "#1e3a8a",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
