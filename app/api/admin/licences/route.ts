@@ -7,7 +7,7 @@ export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
 type LocalTier = 'elementaire' | 'secondaire' | 'complet' | 'superieur'
-type LocalPay = 'full' | 'tranche_1' | 'suspended'
+type LocalPay = 'full' | 'tranche_1' | 'subscription' | 'suspended'
 
 const TIER_PRICES: Record<LocalTier, number> = {
   elementaire: 320000,
@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
 
     if (!schoolName) return NextResponse.json({ error: "Le nom de l'établissement est obligatoire." }, { status: 400 })
     if (!(tier in TIER_PRICES)) return NextResponse.json({ error: 'Palier invalide.' }, { status: 400 })
-    if (pay === 'tranche_1' && !due) return NextResponse.json({ error: 'Date d’échéance 2e tranche requise.' }, { status: 400 })
+    if ((pay === 'tranche_1' || pay === 'subscription') && !due) return NextResponse.json({ error: 'Date d’échéance 2e tranche requise.' }, { status: 400 })
 
     const total = TIER_PRICES[tier]
     const paid = pay === 'full' ? total : Math.min(total, Math.max(0, tranche1Paid || Math.round(total / 2)))
@@ -75,8 +75,8 @@ export async function POST(request: NextRequest) {
       pay,
       total,
       paid,
-      rem: Math.max(0, total - paid),
-      due: pay === 'tranche_1' ? due : null,
+      rem: pay === 'subscription' ? 0 : Math.max(0, total - paid),
+      due: pay === 'tranche_1' || pay === 'subscription' ? due : null,
       dev,
       iat: new Date().toISOString().slice(0, 10),
     }

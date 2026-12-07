@@ -75,6 +75,9 @@ export default async function TarifsPage({ searchParams }: { searchParams: Promi
               </a>
               <div className="flex flex-wrap items-center gap-2.5 text-xs font-semibold">
                 <a href="/downloads/D-SCHOLAR-Local-Installer-Mac.command" download="D-SCHOLAR-Local-Installer-Mac.command" className="text-primary hover:underline">macOS (1-clic)</a>
+                <a href="/downloads/D-SCHOLAR-Local-Installer-Linux.sh" download className="inline-flex items-center gap-2 rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm font-bold text-foreground hover:border-primary">
+                  Linux (.sh)
+                </a>
                 <span className="text-foreground-muted">·</span>
                 <a href="/local-app/index.html" className="text-primary hover:underline">Mobile Android / iOS</a>
                 <span className="text-foreground-muted">·</span>

@@ -65,6 +65,9 @@ export default async function DecouvrirPage({ searchParams }: { searchParams?: P
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <a href="/downloads/D-SCHOLAR-Local-Setup.exe" download="D-SCHOLAR-Local-Setup.exe" className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-xs font-bold text-white hover:bg-primary-hover"><Download className="h-3.5 w-3.5" /> Windows (.exe)</a>
             <a href="/downloads/D-SCHOLAR-Local-Installer-Mac.command" download="D-SCHOLAR-Local-Installer-Mac.command" className="rounded-lg border border-primary px-3.5 py-2 text-xs font-bold text-primary hover:bg-primary hover:text-white">macOS (1-clic)</a>
+                <a href="/downloads/D-SCHOLAR-Local-Installer-Linux.sh" download className="inline-flex items-center gap-2 rounded-xl border border-surface-border bg-background px-4 py-2.5 text-sm font-bold text-foreground hover:border-primary">
+                  Linux (.sh)
+                </a>
             <a href="/local-app/index.html" className="rounded-lg border border-surface-border px-3.5 py-2 text-xs font-semibold text-foreground hover:border-primary">Mobile Android / iOS</a>
           </div>
         </div>
