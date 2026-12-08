@@ -2,6 +2,7 @@ import crypto from 'crypto'
 import { NextResponse, type NextRequest } from 'next/server'
 import { getSharedAdminUser, getLocalUser } from '@/utils/supabase/admin-identity'
 import { isAdminEmail } from '@/lib/admin/auth'
+import { createAdminClient } from '@/utils/supabase/admin'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -88,3 +89,21 @@ export async function POST(request: NextRequest) {
   }
 }
 
+
+export async function GET() {
+  try {
+    const sharedUser = await getSharedAdminUser()
+    if (!isAdminEmail(sharedUser?.email)) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+    const { data, error } = await createAdminClient()
+      .from('souscriptions')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(50)
+    if (error) return NextResponse.json({ subscriptions: [] })
+    return NextResponse.json({ subscriptions: data || [] })
+  } catch {
+    return NextResponse.json({ subscriptions: [] })
+  }
+}

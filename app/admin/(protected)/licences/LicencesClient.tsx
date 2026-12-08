@@ -21,9 +21,11 @@ export default function LicencesClient({ hasSigningKey = true }: { hasSigningKey
   const [result, setResult] = useState<{ licenseKey: string; payload: any } | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [copied, setCopied] = useState(false)
+  const [saasSubscriptions, setSaasSubscriptions] = useState<any[]>([])
   const [history, setHistory] = useState<{ id: string; org: string; tier: string; pay: string; maxDevices: number; due: string | null; key: string; at: string }[]>([])
 
   useEffect(() => {
+    fetch('/api/admin/licences', { credentials: 'same-origin' }).then((r) => r.json()).then((d) => { if (Array.isArray(d?.subscriptions)) setSaasSubscriptions(d.subscriptions) }).catch(() => {})
     try {
       const raw = window.localStorage.getItem('demba_lic_history_d-scholar')
       if (raw) setHistory(JSON.parse(raw))
@@ -237,6 +239,41 @@ export default function LicencesClient({ hasSigningKey = true }: { hasSigningKey
           </div>
         </div>
       )}
+
+      <div className="rounded-xl border border-surface-border bg-surface p-6 space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="font-semibold text-base">Abonnements SaaS &amp; Paiements enregistrés ({saasSubscriptions.length})</h2>
+          <span className="text-xs text-foreground-muted">Synchronisé avec Supabase</span>
+        </div>
+        {saasSubscriptions.length === 0 ? (
+          <p className="text-xs text-foreground-muted">Aucun abonnement enregistré pour le moment.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead className="text-foreground-muted border-b border-surface-border">
+                <tr>
+                  <th className="text-left py-2">Date</th>
+                  <th className="text-left py-2">Palier / Plan</th>
+                  <th className="text-left py-2">Montant</th>
+                  <th className="text-left py-2">Statut</th>
+                  <th className="text-left py-2">Moyen / Provider</th>
+                </tr>
+              </thead>
+              <tbody>
+                {saasSubscriptions.slice(0, 20).map((s: any, idx: number) => (
+                  <tr key={String(s.id || idx)} className="border-b border-surface-border/50">
+                    <td className="py-2 text-foreground-muted">{String(s.created_at || '').slice(0, 10) || '—'}</td>
+                    <td className="py-2 font-semibold uppercase">{String(s.palier || s.plan || s.tier || '—')}</td>
+                    <td className="py-2 font-bold">{Number(s.montant_fcfa || s.montant || s.amount || 0).toLocaleString('fr-FR')} F</td>
+                    <td className="py-2">{String(s.statut || s.status || '—')}</td>
+                    <td className="py-2 text-foreground-muted">{String(s.provider || s.moyen_paiement || '—')}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
