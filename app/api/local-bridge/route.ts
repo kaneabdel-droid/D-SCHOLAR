@@ -127,6 +127,19 @@ async function resolveTenantContext(sb: any, userId: string) {
   return { tenantId, orgName }
 }
 
+
+async function fetchAllTableRows(sb: any, table: string): Promise<any[]> {
+  const PAGE = 1000
+  const all: any[] = []
+  for (let p = 0; p < 20; p++) {
+    const { data, error } = await sb.from(table).select('*').range(p * PAGE, (p + 1) * PAGE - 1)
+    if (error || !Array.isArray(data) || data.length === 0) break
+    all.push(...data)
+    if (data.length < PAGE) break
+  }
+  return all
+}
+
 async function exportTenantData(sb: any, user: any) {
   const { tenantId, orgName } = await resolveTenantContext(sb, user.id)
   const stores: Record<string, any[]> = {}
@@ -134,12 +147,13 @@ async function exportTenantData(sb: any, user: any) {
 
   for (const m of STORE_MAPPINGS) {
     try {
-      let q = sb.from(m.table).select('*').limit(500)
+      let q = sb.from(m.table).select('*').limit(5000)
       if (tenantId) q = q.eq('etablissement_id', tenantId)
       const { data: rows, error } = await q
       if (error || !Array.isArray(rows)) continue
       const mapped = rows.map((row: any) => {
         const rec: Record<string, any> = {
+          ...row,
           id: String(row.id || crypto.randomUUID()),
           updatedAt: String(row.updated_at || row.created_at || new Date().toISOString()),
         }
@@ -160,9 +174,8 @@ async function exportTenantData(sb: any, user: any) {
   const rawTables: Record<string, any[]> = {}
   for (const tbl of ALL_TENANT_TABLES) {
     try {
-      let q = sb.from(tbl).select('*').limit(500)
-      const { data: rRows, error: rErr } = await q
-      if (!rErr && Array.isArray(rRows)) {
+      const rRows = await fetchAllTableRows(sb, tbl)
+      if (Array.isArray(rRows)) {
         rawTables[tbl] = rRows
         counts[tbl] = rRows.length
       }
