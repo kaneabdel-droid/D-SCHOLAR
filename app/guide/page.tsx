@@ -203,6 +203,68 @@ export default async function GuidePage() {
             </Link>
           </div>
         </div>
+      
+        {/* Section Version Locale & Recommandation Cloud */}
+        <section id="guide-version-locale-demba" className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+          <div className="rounded-2xl border p-6 sm:p-8 space-y-6 bg-surface border-surface-border text-foreground">
+            <div className="space-y-2">
+              <span className="inline-block rounded-full bg-primary/15 text-primary px-3 py-1 text-xs font-bold uppercase tracking-wider">
+                Version Locale Hors-Ligne &amp; Cloud
+              </span>
+              <h2 className="text-2xl font-bold font-heading">
+                Installer D-SCHOLAR Local &amp; protéger vos données sur le Cloud
+              </h2>
+              <p className="text-sm leading-relaxed text-foreground-muted">
+                D-SCHOLAR est disponible en version <strong>Cloud (SaaS)</strong> et en version <strong>Locale installable 100 % hors-ligne</strong> (Windows, macOS, Linux, Android et iOS) avec essai gratuit de 7 jours et passerelle bidirectionnelle automatique SaaS ↔ Local.
+              </p>
+            </div>
+
+            <div className="rounded-xl border p-4 sm:p-5 space-y-2 text-sm bg-warning/10 border-warning/40 text-foreground">
+              <p className="font-bold">
+                Recommandation essentielle pour la sécurité de vos données :
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5 text-xs sm:text-sm">
+                <li>
+                  <strong>Installez l&apos;application sur au moins un appareil</strong> (ordinateur, tablette ou smartphone) afin de continuer à travailler normalement même en cas de coupure Internet.
+                </li>
+                <li>
+                  <strong>Créez également un compte Cloud (SaaS) et synchronisez régulièrement</strong> depuis l&apos;onglet <em>Synchro &amp; MAJ</em> : en cas de perte, vol ou panne matérielle de votre appareil, toutes vos données restent en sécurité sur le Cloud et se rechargent automatiquement sur un nouvel appareil.
+                </li>
+              </ul>
+            </div>
+
+            <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div className="rounded-xl border border-surface-border/60 p-4 space-y-1.5">
+                <p className="font-bold">1. Passage du SaaS vers le Local</p>
+                <p className="text-foreground-muted">
+                  Si vous avez déjà un compte SaaS, ouvrez la version locale ou connectez-vous dans <em>Synchro &amp; MAJ</em> : vos données Supabase sont chargées automatiquement en base locale dès l&apos;installation.
+                </p>
+              </div>
+              <div className="rounded-xl border border-surface-border/60 p-4 space-y-1.5">
+                <p className="font-bold">2. Passage du Local vers le SaaS (Cloud)</p>
+                <p className="text-foreground-muted">
+                  Si vous démarrez en version locale et créez ensuite un compte SaaS, cliquez sur <em>Migrer ma base locale vers mon SaaS</em> dans <em>Synchro &amp; MAJ</em> pour envoyer directement toutes vos données sur votre espace Cloud.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 pt-1">
+              <a href="/downloads/D-SCHOLAR-Local-Setup.exe" download className="inline-flex items-center rounded-xl px-4 py-2 text-xs font-bold bg-primary hover:opacity-90 text-white">
+                Windows (.exe)
+              </a>
+              <a href="/downloads/D-SCHOLAR-Local-Installer-Mac.command" download className="inline-flex items-center rounded-xl border px-4 py-2 text-xs font-bold border-surface-border bg-background text-foreground hover:border-primary">
+                macOS (.command)
+              </a>
+              <a href="/downloads/D-SCHOLAR-Local-Installer-Linux.sh" download className="inline-flex items-center rounded-xl border px-4 py-2 text-xs font-bold border-surface-border bg-background text-foreground hover:border-primary">
+                Linux (.sh)
+              </a>
+              <a href="/local-app/index.html" className="inline-flex items-center rounded-xl border px-4 py-2 text-xs font-bold border-surface-border bg-background text-foreground hover:border-primary">
+                Mobile Android / iOS
+              </a>
+            </div>
+          </div>
+        </section>
+
       </main>
     </div>
   )
