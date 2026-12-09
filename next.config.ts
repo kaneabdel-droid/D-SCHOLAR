@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
+const isDembaLocalMode = process.env.DEMBA_LOCAL_MODE === '1';
+
 const nextConfig: NextConfig = {
+  ...(isDembaLocalMode ? { output: 'standalone' as const } : {}),
   poweredByHeader: false,
   productionBrowserSourceMaps: false,
   async headers() {
+    if (isDembaLocalMode) return [];
     return [
       {
         source: "/:path*",
