@@ -52,6 +52,10 @@ function createInitialDb(): LocalDatabase {
         {
           id: DEFAULT_GIE_ID,
           nom: 'D-SCHOLAR (Mode Local)',
+          statut: 'actif',
+          palier: 'complet',
+          est_demo: false,
+          statut_juridique: 'prive',
           abonnement_statut: 'actif',
           subscription_tier: 'premium',
           devise: 'XOF',
@@ -65,7 +69,10 @@ function createInitialDb(): LocalDatabase {
         {
           id: DEFAULT_USER_ID,
           etablissement_id: DEFAULT_GIE_ID,
-          role: 'admin',
+          role: 'direction',
+          actif: true,
+          nom: 'Administrateur',
+          prenom: 'Local',
           identifiant: 'admin',
           nom_complet: 'Administrateur Local',
           email: 'local@d-scholar.app',

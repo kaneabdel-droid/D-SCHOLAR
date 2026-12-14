@@ -416,6 +416,14 @@ export class LocalQueryBuilder {
     return this
   }
 
+  returns() {
+    return this
+  }
+
+  overrideTypes() {
+    return this
+  }
+
   private execute(): { data: any; error: any; count?: number | null } {
     try {
       const db = readLocalDb()
@@ -573,6 +581,9 @@ export function createLocalSupabaseServerClient() {
       return new LocalQueryBuilder(table)
     },
     async rpc(fnName: string, params?: Record<string, any>) {
+      if (fnName === 'mon_acces') {
+        return { data: 'complet', error: null }
+      }
       const db = readLocalDb()
       const gies = getTableRows(db, 'etablissements')
       const gie = gies.find((g) => g.id === db.activeGieId) || gies[0]
